@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ??</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    color:white;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    font-size:2.5rem;
+    animation: pop 1s infinite alternate;
+}
+
+@keyframes pop{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+.photo-box{
+    margin-top:20px;
+}
+
+img{
+    max-width:90%;
+    border-radius:15px;
+    margin-top:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#ff4081;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e91e63;
+}
+
+input{
+    margin-top:10px;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+@media (max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+<h1>?? Happy Birthday coming soon my munna! ??</h1>
+
+<p>just one month left until the brthday of the girll who makes my world brighter. i can't wait to make your day special my biduuuuuuu! ??</p>
+
+<button onclick="startConfetti()">Celebrate ??</button>
+
+<div class="photo-box">
+<h3>Upload Birthday Photo ??</h3>
+<input type="file" id="photoInput" accept="image/*">
+<br>
+<img id="preview" src="" alt="">
+</div>
+
+</div>
+
+<script>
+/* Photo Upload Preview */
+
+document.getElementById("photoInput").addEventListener("change", function(){
+    const file=this.files[0];
+    if(file){
+        const reader=new FileReader();
+        reader.onload=function(e){
+            document.getElementById("preview").src=e.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+
+/* Simple Confetti */
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function startConfetti(){
+    for(let i=0;i<150;i++){
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height-500,
+            size:Math.random()*8+4,
+            speed:Math.random()*3+2,
+            color:`hsl(${Math.random()*360},100%,50%)`
+        });
+    }
+}
+
+function update(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p=>{
+        p.y+=p.speed;
+        if(p.y>canvas.height)p.y=-10;
+
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+    });
+
+    requestAnimationFrame(update);
+}
+
+update();
+
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
